@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Siswa - CompareLess App</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="back-header">
+            <a href="index.html" class="back-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                <span class="back-text">Kembali</span>
+            </a>
+        </div>
+
+        <div class="login-header">
+            <div class="logo-icon small">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 20 C30 20, 20 30, 20 45 C20 55, 25 60, 30 65 L35 75 L40 65 C40 65, 35 60, 35 50 C35 40, 40 35, 50 35 C60 35, 65 40, 65 50 C65 60, 60 65, 60 65 L65 75 L70 65 C75 60, 80 55, 80 45 C80 30, 70 20, 50 20 Z" fill="white"/>
+                    <circle cx="50" cy="28" r="6" fill="white"/>
+                </svg>
+            </div>
+            <h1 class="login-title">Masuk sebagai<br><span class="highlight">Siswa</span></h1>
+        </div>
+
+        <form class="login-form" id="loginForm">
+            <div class="form-group">
+                <label class="form-label" for="username">Email</label>
+                <input 
+                    type="email" 
+                    id="username" 
+                    class="form-input" 
+                    placeholder="Masukkan email kamu"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="password">Password</label>
+                <div class="password-wrapper">
+                    <input 
+                        type="password" 
+                        id="password" 
+                        class="form-input" 
+                        placeholder="Masukkan password kamu"
+                        required
+                    >
+                    <button type="button" class="password-toggle" id="togglePassword">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </button>
+                </div>
+                <div class="forgot-password">
+                    <a href="#" id="lupaPassword">Lupa Password?</a>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Masuk</button>
+        </form>
+
+        <p class="footer-text">Belum punya akun? <strong>Daftar di sini</strong></p>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
