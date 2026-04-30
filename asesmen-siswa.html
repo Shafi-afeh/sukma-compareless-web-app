@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asesmen Social Comparison - CompareLess App</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="assessment-container">
+        <div class="assessment-header">
+            <a href="dashboard-siswa.html" class="back-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                <span class="back-text">Kembali</span>
+            </a>
+            <h1 class="assessment-title">Asesmen Social Comparison</h1>
+        </div>
+
+        <div class="assessment-instruction">
+            <h3>Petunjuk</h3>
+            <p>Jawablah pertanyaan berikut sesuai dengan kondisi yang kamu alami dalam 2 minggu terakhir.</p>
+        </div>
+
+        <div class="question-card">
+            <div class="question-header">
+                <span class="question-label">Pernyataan</span>
+            </div>
+            <p class="question-text" id="questionText"></p>
+
+            <div class="options-list" id="optionsList">
+                <label class="option-item">
+                    <input type="radio" name="answer" value="1" class="option-input">
+                    <span class="option-indicator"></span>
+                    <span class="option-text">Sangat Tidak Setuju</span>
+                </label>
+                <label class="option-item">
+                    <input type="radio" name="answer" value="2" class="option-input">
+                    <span class="option-indicator"></span>
+                    <span class="option-text">Tidak Setuju</span>
+                </label>
+                <label class="option-item">
+                    <input type="radio" name="answer" value="3" class="option-input">
+                    <span class="option-indicator"></span>
+                    <span class="option-text">Netral</span>
+                </label>
+                <label class="option-item">
+                    <input type="radio" name="answer" value="4" class="option-input">
+                    <span class="option-indicator"></span>
+                    <span class="option-text">Setuju</span>
+                </label>
+                <label class="option-item">
+                    <input type="radio" name="answer" value="5" class="option-input">
+                    <span class="option-indicator"></span>
+                    <span class="option-text">Sangat Setuju</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="assessment-footer">
+            <div class="pagination">
+                <button class="page-btn" id="prevBtn" disabled>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 18l-6-6 6-6"/>
+                    </svg>
+                    <span class="page-btn-text">Sebelumnya</span>
+                </button>
+                <span class="page-info" id="pageInfo">1 dari 11</span>
+                <button class="page-btn" id="nextBtn">
+                    <span class="page-btn-text">Berikutnya</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 18l6-6-6-6"/>
+                    </svg>
+                </button>
+            </div>
+            <button class="btn-primary btn-next" id="btnSelanjutnya">Selanjutnya</button>
+        </div>
+    </div>
+
+    <script src="js/asesmen.js"></script>
+</body>
+</html>

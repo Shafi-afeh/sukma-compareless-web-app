@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Asesmen Awal - CompareLess App</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="results-container">
+        <div class="results-header">
+            <a href="dashboard-siswa.html" class="back-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                <span class="back-text">Kembali</span>
+            </a>
+            <h1>Hasil Asesmen Awal</h1>
+        </div>
+
+        <div class="gauge-wrapper">
+            <div class="gauge-container">
+                <svg class="gauge-svg" viewBox="0 0 240 140">
+                    <!-- Background track -->
+                    <path d="M 30 130 A 90 90 0 0 1 210 130" fill="none" stroke="#E8E5FF" stroke-width="20" stroke-linecap="round"/>
+                    
+                    <!-- Green segment (low) -->
+                    <path d="M 30 130 A 90 90 0 0 1 78 52" fill="none" stroke="#4CAF50" stroke-width="20" stroke-linecap="round"/>
+                    
+                    <!-- Yellow segment (moderate-low) -->
+                    <path d="M 78 52 A 90 90 0 0 1 120 40" fill="none" stroke="#FFC107" stroke-width="20" stroke-linecap="round"/>
+                    
+                    <!-- Orange segment (moderate-high) -->
+                    <path d="M 120 40 A 90 90 0 0 1 162 52" fill="none" stroke="#FF9800" stroke-width="20" stroke-linecap="round"/>
+                    
+                    <!-- Red segment (high) -->
+                    <path d="M 162 52 A 90 90 0 0 1 210 130" fill="none" stroke="#F44336" stroke-width="20" stroke-linecap="round"/>
+                    
+                    <!-- Needle group - rotates from bottom center -->
+                    <g id="gaugeNeedle" transform="translate(120, 130) rotate(-45)">
+                        <circle cx="0" cy="0" r="8" fill="#1A1A2E"/>
+                        <path d="M -3 0 L 0 -85 L 3 0 Z" fill="#1A1A2E"/>
+                    </g>
+                    
+                    <!-- Center dot -->
+                    <circle cx="120" cy="130" r="6" fill="#1A1A2E"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="result-content">
+            <h2 class="result-level" id="resultLevel">Tingkat Social Comparison</h2>
+            <p class="result-sublevel" id="resultSublevel">Tinggi</p>
+            
+            <p class="result-description" id="resultDescription">
+                Kamu memiliki kecenderungan cukup tinggi dalam membandingkan diri dengan orang lain.
+            </p>
+
+            <div class="recommendation-box">
+                <h3>Rekomendasi</h3>
+                <p id="recommendationText">
+                    Sebaiknya kamu mengikuti konseling REBT untuk membantumu mengelola pikiran dan emosi.
+                </p>
+            </div>
+
+            <a href="#" class="btn-primary btn-full" id="btnMulaiKonseling">Mulai Konseling</a>
+            <a href="asesmen-siswa.html" class="btn-secondary btn-full">Ulangi Asesmen</a>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const score = parseInt(localStorage.getItem('asesmenScore')) || 33;
+            const percentage = parseFloat(localStorage.getItem('asesmenPercentage')) || 60;
+            
+            const needle = document.getElementById('gaugeNeedle');
+            const levelEl = document.getElementById('resultLevel');
+            const sublevelEl = document.getElementById('resultSublevel');
+            const descEl = document.getElementById('resultDescription');
+            const recEl = document.getElementById('recommendationText');
+            
+            // Rotate needle: -90deg (left/green) to 90deg (right/red)
+            const angle = -90 + (percentage / 100) * 180;
+            needle.setAttribute('transform', `translate(120, 130) rotate(${angle})`);
+            
+            let levelText, subText, desc, rec, color;
+            
+            if (percentage <= 40) {
+                levelText = 'Tingkat Social Comparison';
+                subText = 'Rendah';
+                desc = 'Kamu memiliki kecenderungan rendah dalam membandingkan diri dengan orang lain. Pertahankan pola pikir positif ini!';
+                rec = 'Lanjutkan dengan jurnal harian dan latihan mandiri untuk mempertahankan kesehatan mentalmu.';
+                color = '#4CAF50';
+            } else if (percentage <= 60) {
+                levelText = 'Tingkat Social Comparison';
+                subText = 'Sedang';
+                desc = 'Kamu kadang-kadang membandingkan diri dengan orang lain. Waspadai dampaknya terhadap kesehatan mentalmu.';
+                rec = 'Coba latihan mandiri dan jurnal mood untuk mengenali pola pikirmu lebih baik.';
+                color = '#FFC107';
+            } else if (percentage <= 80) {
+                levelText = 'Tingkat Social Comparison';
+                subText = 'Cukup Tinggi';
+                desc = 'Kamu memiliki kecenderungan cukup tinggi dalam membandingkan diri dengan orang lain. Hal ini bisa mempengaruhi kebahagiaan dan kepercayaan dirimu.';
+                rec = 'Sebaiknya kamu mengikuti konseling REBT untuk membantumu mengelola pikiran dan emosi dengan lebih baik.';
+                color = '#FF9800';
+            } else {
+                levelText = 'Tingkat Social Comparison';
+                subText = 'Tinggi';
+                desc = 'Kamu memiliki kecenderungan sangat tinggi dalam membandingkan diri dengan orang lain. Ini bisa menyebabkan stres, kecemasan, dan menurunkan kepercayaan diri.';
+                rec = 'Sangat disarankan untuk segera mengikuti konseling REBT untuk membantumu mengubah pola pikir irasional dan membangun kepercayaan diri.';
+                color = '#F44336';
+            }
+            
+            levelEl.textContent = levelText;
+            sublevelEl.textContent = subText;
+            sublevelEl.style.color = color;
+            descEl.textContent = desc;
+            recEl.textContent = rec;
+        })();
+    </script>
+</body>
+</html>
